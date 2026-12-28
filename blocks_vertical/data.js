@@ -52,6 +52,27 @@ Blockly.Blocks['data_variable'] = {
   }
 };
 
+Blockly.Blocks['data_upvar'] = {
+  /**
+   * Upvars, dragging makes a copy and cannot be replaced
+   * @this Blockly.Block
+   */
+  init: function() {
+    this.jsonInit({
+      "message0": "%1",
+      "args0": [
+        {
+          "type": "field_label_serializable",
+          "name": "VALUE",
+          "text": ""
+        }
+      ],
+      "category": Blockly.Categories.data,
+      "extensions": ["colours_data", "output_number", "output_string"]
+    });
+  }
+};
+
 Blockly.Blocks['data_setvariableto'] = {
   /**
    * Block to set variable to a certain value

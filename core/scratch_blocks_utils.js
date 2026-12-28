@@ -102,7 +102,8 @@ Blockly.scratchBlocksUtils.changeCopiedBlockIds = function(xmlBlock) {
  */
 Blockly.scratchBlocksUtils.isShadowArgumentReporter = function(block) {
   return (block.isShadow() && (block.type == 'argument_reporter_boolean' ||
-      block.type == 'argument_reporter_string_number'));
+      block.type == 'argument_reporter_string_number' ||
+      block.type == 'data_upvar'));
 };
 
 /**

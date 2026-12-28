@@ -460,6 +460,12 @@ Blockly.Connection.prototype.isConnectionAllowed = function(candidate) {
           !candidate.targetBlock().isShadow()) {
         return false;
       }
+      // Don't let blocks cover up an upvar.
+      if (candidate.targetConnection &&
+          candidate.targetBlock().isShadow() &&
+          candidate.targetBlock().type == 'data_upvar') {
+        return false;
+      }
       break;
     }
     case Blockly.NEXT_STATEMENT: {
