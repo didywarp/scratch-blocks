@@ -70,6 +70,51 @@ Blockly.Blocks['data_upvar'] = {
       "category": Blockly.Categories.data,
       "extensions": ["colours_data", "output_number", "output_string"]
     });
+  },
+  /**
+   * Match the colour of the block providing this upvar.
+   * @param {!Blockly.Block} parent The block providing this upvar.
+   * @this Blockly.Block
+   */
+  matchParentColour: function(parent) {
+    // Prefer the category name so that the colour follows the editor's theme.
+    var category = parent.getCategory();
+    this.setUpvarColour_(Blockly.Colours[category] ? category : parent.getColour());
+  },
+  /**
+   * @param {string} colour A key of Blockly.Colours or a hex colour.
+   * @this Blockly.Block
+   */
+  setUpvarColour_: function(colour) {
+    this.upvarColour_ = colour;
+    var c = Blockly.Colours[colour];
+    if (c) {
+      this.setColour(c.primary, c.secondary, c.tertiary, c.quaternary);
+    } else {
+      this.setColour(colour);
+    }
+  },
+  /**
+   * Save the colour so that copies keep it outside of the providing block.
+   * @return {!Element} The mutation element.
+   * @this Blockly.Block
+   */
+  mutationToDom: function() {
+    var container = document.createElement('mutation');
+    if (this.upvarColour_) {
+      container.setAttribute('colour', this.upvarColour_);
+    }
+    return container;
+  },
+  /**
+   * @param {!Element} xmlElement The mutation element.
+   * @this Blockly.Block
+   */
+  domToMutation: function(xmlElement) {
+    var colour = xmlElement.getAttribute('colour');
+    if (colour) {
+      this.setUpvarColour_(colour);
+    }
   }
 };
 

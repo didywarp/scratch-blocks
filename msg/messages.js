@@ -39,6 +39,7 @@ Blockly.Msg.CONTROL_WAITUNTIL = 'wait until %1';
 Blockly.Msg.CONTROL_REPEATUNTIL = 'repeat until %1';
 Blockly.Msg.CONTROL_WHILE = 'while %1';
 Blockly.Msg.CONTROL_FOREACH = 'for each %1 in %2';
+Blockly.Msg.CONTROL_FORUPVAR = 'for each %1 in %2 to %3';
 Blockly.Msg.CONTROL_STARTASCLONE = 'when I start as a clone';
 Blockly.Msg.CONTROL_CREATECLONEOF = 'create clone of %1';
 Blockly.Msg.CONTROL_CREATECLONEOF_MYSELF = 'myself';

@@ -378,6 +378,41 @@ Blockly.Blocks['control_for_each'] = {
   }
 };
 
+Blockly.Blocks['control_for_upvar'] = {
+  /**
+   * Block for for-each, using an upvar instead of a variable
+   * @this Blockly.Block
+   */
+  init: function() {
+    this.jsonInit({
+      "message0": Blockly.Msg.CONTROL_FORUPVAR,
+      "message1": "%1",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "UPVAR"
+        },
+        {
+          "type": "input_value",
+          "name": "FROM"
+        },
+        {
+          "type": "input_value",
+          "name": "TO"
+        }
+      ],
+      "args1": [
+        {
+          "type": "input_statement",
+          "name": "SUBSTACK"
+        }
+      ],
+      "category": Blockly.Categories.control,
+      "extensions": ["colours_control", "shape_statement"]
+    });
+  }
+};
+
 Blockly.Blocks['control_start_as_clone'] = {
   /**
    * Block for "when I start as a clone" hat.
